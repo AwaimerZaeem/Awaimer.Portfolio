@@ -1,0 +1,104 @@
+/* Dark Theme (Default) */
+:root,
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  /* Slate 900 - Richer Blue/Black */
+  --bg-secondary: #1e293b;
+  /* Slate 800 */
+  --text-color: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --primary-color: #8b5cf6;
+  /* Violet 500 */
+  --primary-hover: #7c3aed;
+  --secondary-color: #3b82f6;
+  /* Blue 500 */
+  --accent-color: #c084fc;
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(139, 92, 246, 0.3);
+  --card-bg: rgba(30, 41, 59, 0.5);
+  --border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* Light Theme - Keeping it but focusing on Dark as primary */
+[data-theme="light"] {
+  --bg-color: #ffffff;
+  --bg-secondary: #f8fafc;
+  --text-color: #0f172a;
+  --text-secondary: #475569;
+  --primary-color: #9333ea;
+  --primary-hover: #7e22ce;
+  --secondary-color: #2563eb;
+  --accent-color: #c084fc;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(226, 232, 240, 0.8);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --border-color: rgba(226, 232, 240, 1);
+}
+
+:root {
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  --gradient-text: -webkit-linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background:
+    radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 25%),
+    var(--bg-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.app-container {
+  max-width: 80rem;
+  /* max-w-7xl */
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.page-section {
+  padding: 6rem 0;
+  /* py-24 approx */
+  min-height: auto;
+  position: relative;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
